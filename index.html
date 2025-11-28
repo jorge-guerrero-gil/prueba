@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Capibaras — Todo sobre las capibaras</title>
+	<meta name="description" content="Página informativa sobre las capibaras: características, curiosidades y galería de imágenes.">
+	<style>
+		:root{--bg:#f7fbff;--card:#ffffff;--accent:#6aa84f;--muted:#6b7280;--shadow:0 6px 18px rgba(28,40,50,0.08);--maxw:1000px}
+		*{box-sizing:border-box}
+		body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#102a43;background:linear-gradient(180deg,var(--bg),#eef7ea 60%)}
+		header{background:linear-gradient(90deg,#ffffffcc,#f0fff0cc);backdrop-filter:saturate(120%) blur(6px);position:sticky;top:0;z-index:30;border-bottom:1px solid #e6f0e6}
+		.nav{max-width:var(--maxw);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+		.brand{display:flex;gap:12px;align-items:center}
+		.logo{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+		nav a{color:#0b2b17;text-decoration:none;margin-left:18px;font-weight:600}
+		.hero{max-width:var(--maxw);margin:36px auto;padding:28px 20px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+		.hero-card{background:var(--card);padding:28px;border-radius:14px;box-shadow:var(--shadow)}
+		h1{margin:0 0 10px;font-size:28px;color:#0b3b2e}
+		p.lead{color:var(--muted);margin:0 0 18px}
+		.cta{display:inline-block;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
+		.capy-svg{width:100%;height:auto;border-radius:12px}
+		section{max-width:var(--maxw);margin:18px auto;padding:0 20px}
+		.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+		.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+		ul.facts{padding-left:1.1rem;margin:0;color:var(--muted)}
+		.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+		.gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer}
+		footer{max-width:var(--maxw);margin:28px auto;padding:18px 20px;color:var(--muted);font-size:14px}
+		@media (max-width:880px){.hero{grid-template-columns:1fr;}.gallery{grid-template-columns:repeat(2,1fr)}.capy-svg{display:block;height:220px}}
+		/* Modal */
+		.modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:60}
+		.modal.open{display:flex}
+		.modal img{max-width:92%;max-height:82%;border-radius:10px;box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+		.close-btn{position:absolute;right:18px;top:18px;background:#fff;border-radius:999px;padding:8px;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,40,0.15)}
+	</style>
+</head>
+<body>
+	<header>
+		<div class="nav">
+			<div class="brand">
+				<div class="logo">C</div>
+				<div>
+					<div style="font-weight:800">Capibaras</div>
+					<div style="font-size:12px;color:var(--muted)">Naturaleza y curiosidades</div>
+				</div>
+			</div>
+			<nav aria-label="Principal">
+				<a href="#sobre">Sobre</a>
+				<a href="#curiosidades">Curiosidades</a>
+				<a href="#galeria">Galería</a>
+				<a href="#contacto">Contacto</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<div class="hero">
+			<div class="hero-card">
+				<h1>Capibaras — Los roedores sociales más grandes del mundo</h1>
+				<p class="lead">Las capibaras (Hydrochoerus hydrochaeris) son animales fascinantes nativos de Sudamérica. Son semiacuáticos, sociales y muy adaptables. Aquí encontrarás información, datos curiosos y una pequeña galería.</p>
+				<a class="cta" href="#galeria">Ver galería</a>
+				<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+					<div class="card" style="flex:1;min-width:120px">Tamaño: hasta 1.3 m</div>
+					<div class="card" style="flex:1;min-width:120px">Hábitat: ríos, humedales</div>
+					<div class="card" style="flex:1;min-width:120px">Dieta: herbívora</div>
+				</div>
+			</div>
+
+			<div>
+				<div class="card" style="padding:18px;text-align:center">
+					<!-- Simple illustrative SVG of a capybara -->
+					<svg class="capy-svg" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de una capibara">
+						<rect x="8" y="48" width="184" height="68" rx="34" fill="#c7884f"/>
+						<ellipse cx="70" cy="108" rx="16" ry="10" fill="#8b5a34"/>
+						<ellipse cx="130" cy="108" rx="16" ry="10" fill="#8b5a34"/>
+						<circle cx="150" cy="64" r="8" fill="#7a4b2a"/>
+						<circle cx="48" cy="64" r="8" fill="#7a4b2a"/>
+						<circle cx="110" cy="70" r="4" fill="#111"/>
+						<circle cx="85" cy="70" r="4" fill="#111"/>
+						<path d="M40 82 q20 8 40 0" stroke="#7a4b2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+					</svg>
+					<div style="margin-top:12px;color:var(--muted)">Ilustración estilizada</div>
+				</div>
+			</div>
+		</div>
+
+		<section id="sobre">
+			<div class="grid">
+				<div class="card">
+					<h2>Sobre las capibaras</h2>
+					<p style="color:var(--muted)">Las capibaras son mamíferos herbívoros, pertenecientes al género Hydrochoerus. Viven en grupos y son excelentes nadadoras; pasan gran parte del día cerca del agua para regular su temperatura y evitar depredadores.</p>
+				</div>
+				<div class="card">
+					<h3>Datos rápidos</h3>
+					<ul class="facts">
+						<li>Peso: entre 35 y 66 kg en adultos.</li>
+						<li>Esperanza de vida: 8-12 años en libertad.</li>
+						<li>Reproducción: gestación ~150 días.</li>
+						<li>Distribución: gran parte de América del Sur.</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="curiosidades">
+			<h2 style="margin:8px 20px">Curiosidades</h2>
+			<div class="grid" style="padding:0 20px 20px">
+				<div class="card">
+					<strong>Animales sociales:</strong>
+					<p style="color:var(--muted)">Viven en grupos que pueden superar las 20-30 individuos en zonas favorables.</p>
+				</div>
+				<div class="card">
+					<strong>Comportamiento acuático:</strong>
+					<p style="color:var(--muted)">Pueden nadar y sumergirse, dejando sólo los ojos y las narinas fuera del agua.</p>
+				</div>
+				<div class="card">
+					<strong>Relación con otras especies:</strong>
+					<p style="color:var(--muted)">A menudo sirven como plataforma para aves que comen parásitos de su pelaje.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="galeria" style="padding-bottom:8px">
+			<h2 style="margin:8px 20px">Galería</h2>
+			<p style="margin:0 20px 12px;color:var(--muted)">Haz click en una imagen para ampliarla. (Imágenes de ejemplo; reemplaza por tus fotos en la carpeta <code>images/</code> si lo deseas.)</p>
+			<div class="gallery" style="max-width:var(--maxw);margin:12px auto;padding:0 20px">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Capybara_%28Hydrochoerus_hydrochaeris%29.jpg" alt="Capibara en la naturaleza" data-full="https://upload.wikimedia.org/wikipedia/commons/5/5f/Capybara_%28Hydrochoerus_hydrochaeris%29.jpg">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Capybara_2008-01-21.JPG" alt="Capibara junto al agua" data-full="https://upload.wikimedia.org/wikipedia/commons/0/0a/Capybara_2008-01-21.JPG">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Capybara_in_Japan.jpg" alt="Capibara curiosa" data-full="https://upload.wikimedia.org/wikipedia/commons/7/75/Capybara_in_Japan.jpg">
+			</div>
+		</section>
+
+		<section id="contacto">
+			<div class="card" style="max-width:var(--maxw);margin:0 auto 24px;padding:18px">
+				<h2>Contacto</h2>
+				<p style="color:var(--muted)">¿Tienes fotos o datos interesantes sobre capibaras? Escríbenos:</p>
+				<form onsubmit="alert('Gracias — formulario de ejemplo (sin servidor)');return false" style="display:flex;flex-direction:column;gap:10px;max-width:560px">
+					<input type="text" placeholder="Tu nombre" required style="padding:10px;border-radius:8px;border:1px solid #e6ebe6">
+					<input type="email" placeholder="Tu correo" required style="padding:10px;border-radius:8px;border:1px solid #e6ebe6">
+					<textarea placeholder="Tu mensaje" rows="4" style="padding:10px;border-radius:8px;border:1px solid #e6ebe6"></textarea>
+					<button class="cta" type="submit" style="width:140px">Enviar</button>
+				</form>
+			</div>
+		</section>
+	</main>
+    
+	<footer>
+		<div style="max-width:var(--maxw);margin:0 auto;padding:8px 20px">© <strong>Capibaras</strong> — Página de ejemplo. Reemplaza las imágenes por las tuyas o añade licencia si usas fotos de terceros.</div>
+	</footer>
+
+	<div id="modal" class="modal" aria-hidden="true">
+		<button class="close-btn" aria-label="Cerrar" onclick="closeModal()">✕</button>
+		<img id="modal-img" src="" alt="Imagen ampliada">
+	</div>
+
+	<script>
+		// Gallery modal
+		const modal = document.getElementById('modal');
+		const modalImg = document.getElementById('modal-img');
+		document.querySelectorAll('.gallery img').forEach(img => {
+			img.addEventListener('click', () => {
+				modalImg.src = img.dataset.full || img.src;
+				modal.classList.add('open');
+				modal.setAttribute('aria-hidden','false');
+			});
+		});
+		function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src = '' }
+		modal.addEventListener('click', e => { if(e.target===modal) closeModal() });
+
+		// Smooth scroll for internal links
+		document.querySelectorAll('a[href^="#"]').forEach(a=>{
+			a.addEventListener('click', e=>{
+				const id = a.getAttribute('href');
+				if(id.length>1){
+					e.preventDefault();
+					document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+				}
+			})
+		});
+	</script>
+</body>
+</html>
